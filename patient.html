@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetCore Systems - Pet Patient Profile</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Lora -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['Lora', 'serif'],
+                    },
+                    colors: {
+                        vetgreen: {
+                            50: '#e6f4f0',
+                            100: '#c3e4da',
+                            700: '#075e47',
+                            800: '#044e3a',
+                            900: '#033b2c',
+                            950: '#01241b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #1E293B;
+        }
+        .serif-title {
+            font-family: 'Lora', serif;
+        }
+        .btn-vet-primary {
+            background-color: #044e3a;
+            color: #ffffff;
+            transition: all 0.2s ease;
+        }
+        .btn-vet-primary:hover {
+            background-color: #033b2c;
+            box-shadow: 0 4px 12px rgba(4, 78, 58, 0.25);
+        }
+        .custom-badge-perawatan {
+            background-color: #EBF3F0;
+            color: #2D5A4D;
+            border: 1px solid #CBDCD5;
+        }
+        .custom-badge-selesai {
+            background-color: #FDF3EB;
+            color: #A05E2B;
+            border: 1px solid #F5E0D0;
+        }
+        .sidebar-item-active {
+            background-color: #F1F5F9;
+            color: #044e3a;
+            border: 1.5px solid #CBD5E1;
+            font-weight: 700;
+        }
+        .sidebar-item-inactive {
+            color: #64748B;
+        }
+        .sidebar-item-inactive:hover {
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+    <!-- Sidebar Navigation (Matching exact style from all 4 screens) -->
+    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col shrink-0 min-h-screen sticky top-0 h-screen">
+        <!-- Logo -->
+        <div class="px-6 pt-6 pb-4">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full border border-slate-300 flex items-center justify-center text-slate-700 bg-slate-50">
+                    <i data-lucide="paw-print" class="w-4 h-4 text-vetgreen-800"></i>
+                </div>
+                <div>
+                    <h1 class="serif-title font-bold text-base text-slate-900 leading-tight">VetCore Systems</h1>
+                    <span class="text-[11px] text-slate-500 block">Clinical Portal</span>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Navigation Menu -->
+        <nav class="px-3 py-4 space-y-1">
+            <a href="index.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sidebar-item-inactive transition-colors">
+                <i data-lucide="layout-grid" class="w-4 h-4"></i> Overview
+            </a>
+            <a href="patients.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sidebar-item-inactive transition-colors">
+                <i data-lucide="paw-print" class="w-4 h-4"></i> Patient List
+            </a>
+            <a href="reports.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sidebar-item-inactive transition-colors">
+                <i data-lucide="file-text" class="w-4 h-4"></i> Reports
+            </a>
+        </nav>
+
+        <!-- Doctor Profile Bottom -->
+        <div class="mt-auto p-4 border-t border-slate-100">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-slate-200 border border-slate-300 overflow-hidden flex items-center justify-center font-bold text-slate-700 text-xs shrink-0">
+                    SJ
+                </div>
+                <div class="min-w-0">
+                    <p class="text-xs font-bold text-slate-900 truncate">Dr. Sarah Jenkins</p>
+                    <p class="text-[11px] text-slate-500 truncate">Lead Veterinarian</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-8 overflow-y-auto">
+        <div class="max-w-5xl mx-auto space-y-6">
+
+            <!-- Top Header Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <a href="index.html?view=pasien" class="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Patient List
+                </a>
+
+                <div class="flex items-center gap-3">
+                    <div class="relative w-64">
+                        <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" placeholder="Search records..." class="w-full bg-slate-100 border border-slate-200 rounded-full pl-9 pr-4 py-1.5 text-xs text-slate-800 focus:outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patient Profile Banner (Matching Screen 4) -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="flex items-center gap-5">
+                    <!-- Photo Avatar Badge -->
+                    <div id="patientAvatar" class="w-20 h-20 rounded-2xl bg-vetgreen-800 text-white font-bold text-2xl flex items-center justify-center shadow-md shrink-0">
+                        LN
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <h1 id="patientName" class="serif-title text-2xl font-bold text-slate-900">Luna</h1>
+                            <span id="patientStatusBadge" class="custom-badge-selesai px-3 py-1 rounded-full text-xs font-medium">
+                                Completed
+                            </span>
+                        </div>
+                        <p id="patientMeta" class="text-xs text-slate-500 mt-1">
+                            Cat / Persian &middot; 2 Years &middot; Female &middot; <span class="font-mono text-slate-700">#VET-2023-042</span>
+                        </p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <div class="w-5 h-5 rounded-full bg-vetgreen-50 text-vetgreen-800 flex items-center justify-center text-[9px] font-bold shrink-0">SJ</div>
+                            <span class="text-xs text-slate-600">Attending Doctor: <span class="font-semibold text-slate-900">Dr. Sarah Jenkins</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold px-3.5 py-2 rounded-xl border shadow-sm flex items-center gap-1.5">
+                        <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit Profile
+                    </button>
+                    <button onclick="document.getElementById('noteInput').focus()" class="btn-vet-primary text-xs font-bold px-4 py-2 rounded-full shadow-sm flex items-center gap-1.5">
+                        <i data-lucide="plus" class="w-3.5 h-3.5 stroke-[2.5]"></i> Add Record
+                    </button>
+                </div>
+            </div>
+
+            <!-- Profile Content Grid (Left Profile Tabs & History + Right Vitals) -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <!-- Left Column (Sub-tabs & Clinical Timeline) -->
+                <div class="lg:col-span-2 space-y-6">
+
+                    <!-- Sub Nav Tabs (Medical History, Prescriptions, Vaccinations) -->
+                    <div class="flex items-center gap-2 border-b border-slate-200 pb-2 text-xs font-semibold">
+                        <button class="px-4 py-2 text-vetgreen-800 border-b-2 border-vetgreen-800">Medical History</button>
+                        <button class="px-4 py-2 text-slate-500 hover:text-slate-800">Prescriptions</button>
+                        <button class="px-4 py-2 text-slate-500 hover:text-slate-800">Vaccinations</button>
+                    </div>
+
+                    <!-- Clinical Timeline Card -->
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                            <h2 class="serif-title font-bold text-base text-slate-900">Clinical Timeline</h2>
+                            <span class="text-xs text-slate-400">Chronological</span>
+                        </div>
+
+                        <div id="notesContainer" class="space-y-4">
+                            <!-- Note Card 1 -->
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-xs font-bold text-slate-900">F3 & Rabies Vaccination</h3>
+                                    <span class="text-[11px] text-slate-400">12 Oct 2023 &middot; Vaccination</span>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Annual booster administered. Patient displayed no immediate allergic reaction. Next due date scheduled in 12 months.
+                                </p>
+                            </div>
+
+                            <!-- Note Card 2 -->
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-xs font-bold text-slate-900">Deworming & Tick Treatment</h3>
+                                    <span class="text-[11px] text-slate-400">05 Oct 2023 &middot; Treatment</span>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Administered broad-spectrum dewormer and preventative spot-on treatment. Advised owner to monitor stool for 48 hours.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Add Note Interactive Simulator Form -->
+                        <div class="pt-4 border-t border-slate-100">
+                            <form onsubmit="addClinicalNote(event)" class="flex gap-2">
+                                <input type="text" id="noteInput" required placeholder="Type new clinical entry or treatment record..."
+                                       class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-xs text-slate-800 focus:outline-none focus:border-vetgreen-800">
+                                <button type="submit" class="btn-vet-primary px-4 py-2 rounded-xl text-xs font-bold shadow-sm shrink-0">
+                                    Save Note
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Owner Details Card -->
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-3">
+                        <h2 class="serif-title font-bold text-sm text-slate-900">Owner Information & Contact</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="text-slate-400 block text-[11px]">Owner Name</span>
+                                <span id="ownerName" class="font-bold text-slate-800 mt-0.5 block">Siti Aminah</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="text-slate-400 block text-[11px]">Phone Number</span>
+                                <span id="ownerPhone" class="font-bold text-slate-800 mt-0.5 block">0857-1122-3344</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="text-slate-400 block text-[11px]">Address</span>
+                                <span id="ownerAddress" class="font-bold text-slate-800 mt-0.5 block truncate">Bandung</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column (Vitals & Active Medications) -->
+                <div class="space-y-6">
+
+                    <!-- Latest Vital Signs Card (Matching Screen 4) -->
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-3">
+                        <h2 class="serif-title font-bold text-sm text-slate-900">Latest Vital Signs</h2>
+                        <div class="space-y-2 text-xs">
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="flex items-center gap-2 text-slate-600"><i data-lucide="scale" class="w-3.5 h-3.5 text-slate-400"></i> Weight</span>
+                                <span id="vitalWeight" class="font-bold text-slate-800">4.2 kg</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="flex items-center gap-2 text-slate-600"><i data-lucide="thermometer" class="w-3.5 h-3.5 text-slate-400"></i> Temperature</span>
+                                <span id="vitalTemp" class="font-bold text-slate-800">38.1 °C</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="flex items-center gap-2 text-slate-600"><i data-lucide="heart-pulse" class="w-3.5 h-3.5 text-slate-400"></i> Heart Rate</span>
+                                <span id="vitalHeart" class="font-bold text-slate-800">120 bpm</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Active Medications Card (Matching Screen 4) -->
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h2 class="serif-title font-bold text-sm text-slate-900">Active Medications</h2>
+                            <button onclick="toggleMedForm()" class="text-vetgreen-800 text-xs font-bold flex items-center gap-1">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add
+                            </button>
+                        </div>
+
+                        <form id="medForm" onsubmit="addMedication(event)" class="hidden p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <input type="text" id="medNameInput" required placeholder="Medication name" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs">
+                            <input type="text" id="medDoseInput" placeholder="Dosage instructions" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs">
+                            <button type="submit" class="btn-vet-primary w-full py-1.5 rounded-lg text-xs font-bold">Save Medication</button>
+                        </form>
+
+                        <div id="medsContainer" class="space-y-2">
+                            <div class="med-item flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                                <div>
+                                    <div class="font-bold text-slate-800">Ear Care Drops</div>
+                                    <div class="text-[11px] text-slate-500">2 drops daily (Right ear)</div>
+                                </div>
+                                <button onclick="deleteMed(this)" class="text-slate-400 hover:text-red-500 p-1">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const patientsData = {
+            "1": { name: "Buddy", species: "Dog", breed: "Golden Retriever", gender: "Male", age: "3 Years", status: "In Treatment", avatar: "BD", owner: "Ahmad Fauzi", phone: "0812-3456-7890", address: "South Jakarta", weight: "28.5 kg", temp: "38.4 °C", heart: "95 bpm" },
+            "2": { name: "Milo", species: "Cat", breed: "Tabby", gender: "Male", age: "2 Years", status: "Completed", avatar: "ML", owner: "Siti Aminah", phone: "0857-1122-3344", address: "Bandung", weight: "4.2 kg", temp: "38.1 °C", heart: "120 bpm" },
+            "3": { name: "Bella", species: "Dog", breed: "Poodle", gender: "Female", age: "5 Years", status: "In Treatment", avatar: "BL", owner: "Budi Santoso", phone: "0819-8877-6655", address: "Surabaya", weight: "6.5 kg", temp: "38.5 °C", heart: "105 bpm" },
+            "4": { name: "Luna", species: "Cat", breed: "Persian", gender: "Female", age: "1 Year", status: "Completed", avatar: "LN", owner: "Rina Wati", phone: "0813-9988-7766", address: "Tangerang", weight: "3.8 kg", temp: "38.2 °C", heart: "115 bpm" }
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const patientId = urlParams.get('id') || "4";
+        const currentPatient = patientsData[patientId] || patientsData["4"];
+
+        document.getElementById('patientName').innerText = currentPatient.name;
+        document.getElementById('patientAvatar').innerText = currentPatient.avatar;
+        document.getElementById('patientMeta').innerHTML = `${currentPatient.species} / ${currentPatient.breed} &middot; ${currentPatient.age} &middot; ${currentPatient.gender} &middot; <span class="font-mono text-slate-700">#VET-2023-042</span>`;
+        document.getElementById('ownerName').innerText = currentPatient.owner;
+        document.getElementById('ownerPhone').innerText = currentPatient.phone;
+        document.getElementById('ownerAddress').innerText = currentPatient.address;
+        document.getElementById('vitalWeight').innerText = currentPatient.weight;
+        document.getElementById('vitalTemp').innerText = currentPatient.temp;
+        document.getElementById('vitalHeart').innerText = currentPatient.heart;
+
+        const badge = document.getElementById('patientStatusBadge');
+        badge.innerText = currentPatient.status;
+        if (currentPatient.status === "Completed") {
+            badge.className = "custom-badge-selesai px-3 py-1 rounded-full text-xs font-medium";
+        } else {
+            badge.className = "custom-badge-perawatan px-3 py-1 rounded-full text-xs font-medium";
+        }
+
+        lucide.createIcons();
+
+        function addClinicalNote(e) {
+            e.preventDefault();
+            const input = document.getElementById('noteInput');
+            const detailText = input.value.trim();
+            if (!detailText) return;
+
+            const container = document.getElementById('notesContainer');
+            const newNote = document.createElement('div');
+            newNote.className = "p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-1";
+            newNote.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-bold text-slate-900">New Medical Entry</h3>
+                    <span class="text-[11px] text-slate-400">Just now</span>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">${detailText}</p>
+            `;
+            container.prepend(newNote);
+            input.value = '';
+        }
+
+        function toggleMedForm() {
+            document.getElementById('medForm').classList.toggle('hidden');
+        }
+
+        function addMedication(e) {
+            e.preventDefault();
+            const name = document.getElementById('medNameInput').value.trim();
+            const dose = document.getElementById('medDoseInput').value.trim() || 'As directed by doctor';
+
+            if (!name) return;
+
+            const container = document.getElementById('medsContainer');
+            const newMed = document.createElement('div');
+            newMed.className = "med-item flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs";
+            newMed.innerHTML = `
+                <div>
+                    <div class="font-bold text-slate-800">${name}</div>
+                    <div class="text-[11px] text-slate-500">${dose}</div>
+                </div>
+                <button onclick="deleteMed(this)" class="text-slate-400 hover:text-red-500 p-1">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+            `;
+            container.appendChild(newMed);
+            document.getElementById('medNameInput').value = '';
+            document.getElementById('medDoseInput').value = '';
+            toggleMedForm();
+            lucide.createIcons();
+        }
+
+        function deleteMed(btn) {
+            btn.closest('.med-item').remove();
+        }
+    </script>
+</body>
+</html>
