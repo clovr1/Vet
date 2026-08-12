@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['Lora', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/src/design-system.css">
+    <title>VetCore - Rawat Inap</title>
+</head>
+<body class="min-h-screen flex">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <i data-lucide="stethoscope"></i>
+            </div>
+        </div>
+        <nav id="sidebarNav" class="sidebar-nav"></nav>
+        <div class="sidebar-footer">
+            <div class="user-card">
+                <div id="sidebarUserAvatar" class="user-avatar">SJ</div>
+                <div class="user-info">
+                    <p id="sidebarUserName" class="user-name">Dr. Sarah Jenkins</p>
+                    <p id="sidebarUserRole" class="user-role">Veterinarian</p>
+                </div>
+                <button id="sidebarLogoutBtn" class="logout-btn">
+                    <i data-lucide="log-out"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 min-w-0 p-6">
+        <div class="max-w-6xl mx-auto space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="serif-title text-2xl font-bold text-slate-900">Rawat Inap</h1>
+                    <p class="text-xs text-slate-500">Manajemen kandang dan pasien rawat inap.</p>
+                </div>
+                <button onclick="document.getElementById('admitModal').classList.remove('hidden')" class="btn btn-primary">
+                    <i data-lucide="plus"></i> Admit Pasien
+                </button>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-4">
+                <div class="relative w-full md:max-w-sm">
+                    <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input type="text" id="searchInput" placeholder="Cari pasien atau nomor kandang..." class="input-field pl-10">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="stat-card">
+                    <div class="stat-label">Total Kandang</div>
+                    <div class="stat-value" id="totalCages">20</div>
+                    <div class="stat-meta"><i data-lucide="home"></i> Total kapasitas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Kandang Terisi</div>
+                    <div class="stat-value" id="occupiedCages">0</div>
+                    <div class="stat-meta warning"><i data-lucide="alert-circle"></i> Sedang dipakai</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Kandang Kosong</div>
+                    <div class="stat-value" id="emptyCages">20</div>
+                    <div class="stat-meta positive"><i data-lucide="check-circle"></i> Tersedia</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i data-lucide="clock"></i> Permintaan Masuk Pending</h3>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Pasien</th>
+                                <th>Pemilik</th>
+                                <th>Kebutuhan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pendingTableBody">
+                            <tr><td colspan="4" class="text-center py-6 text-slate-400 text-xs">Tidak ada permintaan pending.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i data-lucide="bed"></i> Saat Ini Dirawat</h3>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Kandang</th>
+                                <th>Pasien</th>
+                                <th>Masuk Sejak</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admittedTableBody">
+                            <tr><td colspan="5" class="text-center py-6 text-slate-400 text-xs">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i data-lucide="log-out"></i> Discharge Pending</h3>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Pasien</th>
+                                    <th>Kandang</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dischargeTableBody">
+                                <tr><td colspan="3" class="text-center py-6 text-slate-400 text-xs">Tidak ada.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i data-lucide="history"></i> Recent Admissions</h3>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Pasien</th>
+                                    <th>Tanggal Masuk</th>
+                                    <th>Durasi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentAdmissionsTableBody">
+                                <tr><td colspan="3" class="text-center py-6 text-slate-400 text-xs">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="admitModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="card-header">
+                <h3 class="card-title">Admit Pasien ke Kandang</h3>
+                <button onclick="document.getElementById('admitModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="card-body space-y-4" id="admitModalContent">
+                <div class="form-field">
+                    <label class="form-label">Pilih Pasien</label>
+                    <select id="admitPatientSelect" class="input-field">
+                        <option value="">Pilih pasien...</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label class="form-label">Nomor Kandang</label>
+                    <select id="cageSelect" class="input-field">
+                        <option value="">Pilih kandang...</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label class="form-label">Catatan</label>
+                    <textarea id="admitNotes" class="input-field" rows="3" placeholder="Catatan rawat inap..."></textarea>
+                </div>
+                <div class="flex justify-end gap-2">
+                    <button onclick="document.getElementById('admitModal').classList.add('hidden')" class="btn btn-secondary">Batal</button>
+                    <button id="confirmAdmitBtn" class="btn btn-primary">Konfirmasi Admit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-white border border-emerald-300 text-slate-800 p-4 rounded-xl shadow-xl flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold text-slate-900">Berhasil!</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5" id="toastMessage">Aksi telah dilakukan.</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/inpatient_page.ts"></script>
+    <script type="module">
+        import { renderSidebar, renderTopNav } from '/src/auth.ts';
+        renderSidebar('inpatient.html');
+        renderTopNav('Rawat Inap');
+        lucide.createIcons();
+    </script>
+</body>
+</html>

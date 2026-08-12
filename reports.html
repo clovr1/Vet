@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VetCore Systems - Reports</title>
+    <title>VetCore Systems - Laporan & Rekam</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -31,76 +31,38 @@
         }
     </script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        body {
-            background-color: #F8FAFC;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            color: #1E293B;
-        }
-        .serif-title {
-            font-family: 'Lora', serif;
-        }
-        .btn-vet-primary {
-            background-color: #044e3a;
-            color: #ffffff;
-            transition: all 0.2s ease;
-        }
-        .btn-vet-primary:hover {
-            background-color: #033b2c;
-            box-shadow: 0 4px 12px rgba(4, 78, 58, 0.25);
-        }
-        .sidebar-item-active {
-            background-color: #F1F5F9;
-            color: #044e3a;
-            border: 1.5px solid #CBD5E1;
-            font-weight: 700;
-        }
-        .sidebar-item-inactive {
-            color: #64748B;
-        }
-        .sidebar-item-inactive:hover {
-            background-color: #F8FAFC;
-            color: #0F172A;
-        }
-    </style>
+    <link rel="stylesheet" href="/src/design-system.css">
 </head>
 <body class="min-h-screen flex text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-950">
 
     <!-- Sidebar Navigation -->
-    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col shrink-0 min-h-screen sticky top-0 h-screen">
-        <div class="px-6 pt-6 pb-4">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-full border border-slate-300 flex items-center justify-center text-slate-700 bg-slate-50">
-                    <i data-lucide="paw-print" class="w-4 h-4 text-vetgreen-800"></i>
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-800 to-slate-900 text-white flex items-center justify-center shadow-xs shrink-0">
+                    <i data-lucide="stethoscope" class="w-5 h-5 text-emerald-300"></i>
                 </div>
-                <div>
-                    <h1 class="serif-title font-bold text-base text-slate-900 leading-tight">VetCore Systems</h1>
-                    <span class="text-[11px] text-slate-500 block">Clinical Portal</span>
+                <div class="min-w-0">
+                    <h1 class="serif-title font-bold text-base text-slate-900 leading-tight truncate">VetCore Systems</h1>
+                    <span class="text-[11px] font-semibold text-emerald-800 block truncate">Klinik & Rekam Medis</span>
                 </div>
             </div>
         </div>
-
-        <nav class="px-3 py-4 space-y-1">
-            <a href="index.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sidebar-item-inactive transition-colors">
-                <i data-lucide="layout-grid" class="w-4 h-4"></i> Overview
-            </a>
-            <a href="patients.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sidebar-item-inactive transition-colors">
-                <i data-lucide="paw-print" class="w-4 h-4"></i> Patient List
-            </a>
-            <a href="reports.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sidebar-item-active transition-colors">
-                <i data-lucide="file-text" class="w-4 h-4"></i> Reports
-            </a>
-        </nav>
-
-        <div class="mt-auto p-4 border-t border-slate-100">
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-full bg-slate-200 border border-slate-300 overflow-hidden flex items-center justify-center font-bold text-slate-700 text-xs shrink-0">
-                    SJ
-                </div>
-                <div class="min-w-0">
-                    <p class="text-xs font-bold text-slate-900 truncate">Dr. Sarah Jenkins</p>
-                    <p class="text-[11px] text-slate-500 truncate">Lead Veterinarian</p>
-                </div>
+        <nav id="sidebarNav" class="sidebar-nav"></nav>
+        <div class="sidebar-footer">
+            <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-white border border-slate-200 shadow-2xs">
+                <a href="profile.html" id="sidebarProfileLink" class="flex items-center gap-2.5 min-w-0 flex-1 hover:opacity-80 transition-opacity">
+                    <div id="sidebarAvatar" class="w-8 h-8 rounded-lg bg-emerald-800 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-2xs">SR</div>
+                    <div class="min-w-0 flex-1">
+                        <p id="sidebarUserName" class="text-xs font-bold text-slate-900 truncate leading-snug">Siti Rahma</p>
+                        <div class="flex items-center gap-1 mt-0.5">
+                            <span id="sidebarRoleBadge" class="inline-flex items-center px-1.5 py-0.5 text-[9px] font-bold rounded-md bg-blue-100 text-blue-800 border border-blue-200 leading-none truncate">📋 Front Office</span>
+                        </div>
+                    </div>
+                </a>
+                <button id="sidebarLogoutBtn" class="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors shrink-0" title="Keluar / Logout">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                </button>
             </div>
         </div>
     </aside>
@@ -109,38 +71,143 @@
     <main class="flex-1 min-w-0 p-8 overflow-y-auto">
         <div class="max-w-6xl mx-auto space-y-6">
 
-            <!-- Top Header -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <h1 class="serif-title text-2xl font-bold text-slate-900">Animal Health Reports</h1>
-                <div class="flex items-center gap-3">
-                    <button class="p-2 rounded-full text-slate-500 hover:bg-slate-100 relative">
-                        <i data-lucide="bell" class="w-4 h-4"></i>
-                        <span class="w-2 h-2 rounded-full bg-red-500 absolute top-1.5 right-1.5"></span>
-                    </button>
-                    <button class="p-2 rounded-full text-slate-500 hover:bg-slate-100">
-                        <i data-lucide="help-circle" class="w-4 h-4"></i>
-                    </button>
+            <!-- VIEW 1: Owner List -->
+            <div id="ownerListView" class="space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h1 class="serif-title text-2xl font-bold text-slate-900">Laporan & Rekam Medis</h1>
+                        <p class="text-xs text-slate-500 mt-0.5">Pilih pemilik untuk melihat daftar hewan dan rekam medisnya.</p>
+                    </div>
+                </div>
+
+                <div class="card overflow-hidden">
+                    <div class="p-4 bg-slate-50/40 border-b border-slate-200/80">
+                        <div class="relative max-w-sm">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="ownerSearchInput" placeholder="Cari nama pemilik..." class="w-full bg-slate-50/80 border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-vetgreen-800 focus:bg-white transition-all">
+                        </div>
+                    </div>
+                    <div id="ownerListContainer" class="divide-y divide-slate-100"></div>
                 </div>
             </div>
 
-            <!-- Placeholder -->
-            <div class="bg-white border border-slate-200 rounded-2xl p-12 text-center shadow-sm max-w-xl mx-auto my-12">
-                <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
-                    <i data-lucide="file-text" class="w-7 h-7"></i>
+            <!-- VIEW 2: Pet List (by Owner) -->
+            <div id="petListView" class="space-y-6 hidden">
+                <div>
+                    <button onclick="backToOwners()" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-vetgreen-800 transition-colors mb-2">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Daftar Pemilik
+                    </button>
+                    <h1 id="petListOwnerTitle" class="serif-title text-2xl font-bold text-slate-900">Daftar Hewan</h1>
+                    <p id="petListOwnerSubtitle" class="text-xs text-slate-500 mt-0.5">Pilih hewan untuk melihat rekam medisnya.</p>
                 </div>
-                <h3 class="serif-title text-xl font-bold text-slate-900">Reports Module Placeholder</h3>
-                <p class="text-xs text-slate-500 mt-2 leading-relaxed">
-                    The Reports content section is temporarily simplified as requested. You can access Overview and Patient List anytime.
-                </p>
-                <a href="index.html" class="btn-vet-primary px-5 py-2.5 rounded-full text-xs font-bold mt-6 shadow-sm inline-flex items-center gap-2">
-                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Return to Overview
-                </a>
+                <div id="petListContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+
+            <!-- VIEW 3: Medical Record (by Pet) -->
+            <div id="recordView" class="space-y-6 hidden">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <button onclick="backToPets()" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-vetgreen-800 transition-colors mb-2">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Daftar Hewan
+                        </button>
+                        <h1 id="recordPetTitle" class="serif-title text-2xl font-bold text-slate-900">Rekam Medis</h1>
+                        <p id="recordPetSubtitle" class="text-xs text-slate-500 mt-0.5">Riwayat pemeriksaan klinis, diagnosa, dan pengobatan.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button id="addRecordBtn" onclick="openAddRecordModal()" class="btn btn-primary flex items-center gap-2 hidden">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Tambah Rekam Medis
+                        </button>
+                        <button id="sendToFOBtn" onclick="sendToFO()" class="btn btn-secondary flex items-center gap-2 hidden">
+                            <i data-lucide="send" class="w-4 h-4"></i> Kirim ke Front Office
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card overflow-hidden">
+                    <div class="bg-slate-50/70 px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+                        <h2 class="serif-title font-bold text-base text-slate-900">REKAM MEDIS</h2>
+                        <span id="recordMrnLabel" class="font-mono text-[11px] font-semibold text-slate-500 uppercase tracking-wide"></span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50/50 text-slate-600 text-[11px] font-bold uppercase tracking-wider border-b border-slate-200">
+                                    <th class="px-4 py-2.5 w-28">Tanggal</th>
+                                    <th class="px-4 py-2.5 w-[30%]">Anamnesa (S/O)</th>
+                                    <th class="px-4 py-2.5 w-[20%]">Diagnosa</th>
+                                    <th class="px-4 py-2.5 w-[22%]">Pengobatan</th>
+                                    <th class="px-4 py-2.5 w-[18%]">Dokter</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recordTableBody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
 
         </div>
     </main>
 
-    <script>
+    <!-- Modal: Tambah Rekam Medis -->
+    <div id="addRecordModal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4 z-50 hidden">
+        <div class="card w-full max-w-2xl shadow-xl overflow-hidden max-h-[90vh] overflow-y-auto">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50 sticky top-0 z-10">
+                <h3 class="serif-title font-bold text-base text-slate-900">Tambah Rekam Medis</h3>
+                <button onclick="closeAddRecordModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="addRecordForm" class="p-6 space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Pemeriksaan</label>
+                        <input type="date" id="recDate" required class="input-field bg-slate-50 cursor-not-allowed" readonly>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Dokter Pemeriksa *</label>
+                        <select id="recDoctor" required class="input-field">
+                            <option value="" disabled selected>-- Pilih Dokter --</option>
+                            <option value="Dr. Sarah Jenkins">Dr. Sarah Jenkins</option>
+                            <option value="Dr. Michael Lee">Dr. Michael Lee</option>
+                            <option value="Dr. Amanda">Dr. Amanda</option>
+                            <option value="Dr. Smith">Dr. Smith</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Anamnesa Subyektif (S) *</label>
+                    <textarea id="recSubjective" rows="2" required placeholder="S: Pemilik melaporkan hewan lemas, muntah, nafsu makan turun..." class="input-field resize-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Anamnesa Obyektif (O)</label>
+                    <textarea id="recObjective" rows="2" placeholder="O: T: 39.2°C, HR: 140, RR: 30. Dehidrasi ringan..." class="input-field resize-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Diagnosa (pisahkan dengan koma) *</label>
+                    <input type="text" id="recDiagnosis" required placeholder="Contoh: Gastroenteritis, Dehidrasi Ringan" class="input-field">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Pengobatan / Tindakan (1 per baris)</label>
+                    <textarea id="recTreatments" rows="3" placeholder="Cerenia 10mg/ml - 0.4ml SC&#10;LRS SubQ fluids - 100ml&#10;Rx: FortiFlora (1 pkt daily x 5d)" class="input-field resize-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Tambahan</label>
+                    <textarea id="recNotes" rows="2" placeholder="Anjuran diet, recheck, dsb..." class="input-field resize-none"></textarea>
+                </div>
+                <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeAddRecordModal()" class="btn btn-secondary">Batal</button>
+                    <button type="submit" id="saveRecBtn" class="btn btn-primary flex items-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4"></i> Simpan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="/src/reports_page.ts"></script>
+    <script type="module">
+        import { renderSidebar } from '/src/auth.ts';
+        renderSidebar('reports.html');
         lucide.createIcons();
     </script>
 </body>
